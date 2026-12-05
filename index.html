@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Reason Why @Ganggers</title>
+<title>Endless Wishes</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0d1b3e;--purple:#3a1c71;--pink:#ff6fa5;--star:#ffe66d;--white:#f4f1ff}
@@ -36,21 +36,22 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 #hint{position:fixed;left:0;right:0;bottom:22vh;text-align:center;z-index:5;font-size:.7rem;color:var(--star);text-shadow:2px 2px 0 #000;display:none;pointer-events:none;animation:blink 1s steps(2) infinite}
 #dlg{position:fixed;z-index:20;left:50%;bottom:18vh;transform:translateX(-50%);width:min(92vw,34rem);padding:1rem 1.2rem;display:none}
 #dlg .hd{font-family:'Press Start 2P',monospace;font-size:.62rem;line-height:1.6;color:var(--star);margin-bottom:.5rem}
-#dlg .tx{font-size:1.6rem;line-height:1.15;min-height:3.6em}
+#dlg .tx{font-size:1.5rem;line-height:1.15;min-height:5em}
 #dlg img{display:block;max-height:18vh;max-width:100%;margin:.5rem 0;border:3px solid var(--white)}
 #dlg .btn{display:block;margin:.6rem 0 0 auto;font-size:.65rem;padding:.6rem .9rem}
 
 #end{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:1rem;pointer-events:none}
 #end.on{display:flex}
+#end .btn{font-size:.65rem;padding:.75rem 1rem}
 #end .box{pointer-events:auto;max-width:34rem;width:100%;max-height:86vh;overflow:auto;padding:1.4rem 1.2rem;text-align:center}
-#end h2{font-family:'Press Start 2P',monospace;font-size:clamp(.9rem,4vw,1.3rem);color:var(--star);line-height:1.5;margin-bottom:.8rem}
-#rlist{text-align:left;font-size:1.35rem;line-height:1.1;margin-bottom:1rem;padding-left:1.4rem;color:#e6e0ff}
+#end h2{font-family:'Press Start 2P',monospace;font-size:clamp(.75rem,3.4vw,1.05rem);color:var(--star);line-height:1.5;margin-bottom:.8rem}
+#rlist{text-align:left;font-size:1.15rem;line-height:1.1;margin-bottom:1rem;padding-left:1.4rem;color:#e6e0ff}
 #rlist li{margin-bottom:.45rem}
 #rlist b{color:var(--star);font-weight:400}
-#letter{font-size:1.6rem;line-height:1.15;white-space:pre-line;margin-bottom:.8rem}
+#letter{font-size:1.35rem;line-height:1.15;white-space:pre-line;margin-bottom:.8rem}
 #sig{color:var(--pink);margin-bottom:.8rem}
-#score{font-family:'Press Start 2P',monospace;font-size:.6rem;color:#9a94cf;margin-bottom:1.1rem;line-height:1.7}
-#msg{margin-top:1rem;font-size:1.8rem;color:var(--pink);min-height:2rem}
+#score{font-family:'Press Start 2P',monospace;font-size:.5rem;color:#9a94cf;margin-bottom:1.1rem;line-height:1.7}
+#msg{margin-top:1rem;font-size:1.5rem;color:var(--pink);min-height:2rem}
 </style>
 </head>
 <body>
@@ -62,7 +63,7 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
   <h1>STARFIELD<br>QUEST</h1>
   <p class="who" id="who"></p>
   <button class="btn" id="start">▶ PRESS START</button>
-  <small>tap the stars · 10 levels</small>
+  <small>tap the stars · 10 wishes</small>
 </div>
 
 <div id="hint" class="px">TAP THE STAR!</div>
@@ -80,21 +81,21 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 <script>
 /* ================= EDIT HERE ================= */
 const CONFIG={
-  herName:"Her/his name", myName:"Your name",
+  herName:"aaron", myName:"oscar",
   music:"",                                  // optional "song.mp3" in same folder
-  me:{accent:"#4da3ff", visor:"#7fe7ff"},    // astronaut colors (Player 1 = you)
-  her:{accent:"#ff6fa5", visor:"#ffc2dc"},   // Player 2 = her
-  reasons:[ // photo optional: "photos/1.jpg"
-    {t:"Your smile",x:"One smile from you and even my worst day gets lighter.",photo:""},
-    {t:"Ordinary moments, special",x:"A simple walk or late-night chat becomes a memory I want to keep.",photo:""},
-    {t:"Your laugh",x:"My favorite sound in the whole universe. I'd do almost anything to hear it.",photo:""},
-    {t:"You really listen",x:"You hear what I say and what I don't, and you never make me feel small.",photo:""},
-    {t:"You're kind to everyone",x:"How you treat people when no one is watching is what I admire most.",photo:""},
-    {t:"You help me grow",x:"Around you I want to be better, because you believe I can be.",photo:""},
-    {t:"I can be myself",x:"No acting, no pretending. You love the real me, flaws included.",photo:""},
-    {t:"Your strength",x:"I've seen how hard you work and how you keep going. You inspire me.",photo:""},
-    {t:"You feel like home",x:"Wherever we are, with you I feel safe, calm, and where I belong.",photo:""},
-    {t:"Because you're you",x:"Not for one thing you do, but for everything you are. You're the person I'm proudest to love.",photo:""}
+  her:{accent:"#4da3ff", visor:"#7fe7ff"},    // astronaut colors (Player 1 = you)
+  me:{accent:"#ff6fa5", visor:"#ffc2dc"},   // Player 2 = her
+  reasons:[ // now WISHES. photo optional: "photos/1.jpg"
+    {t:"New age, new dreams",x:"May this new age bring you closer to your dreams, and may every little effort you make lead you somewhere beautiful.",photo:""},
+    {t:"Health & peace",x:"I wish you good health, a peaceful mind, and a life surrounded by people who genuinely love and appreciate you.",photo:""},
+    {t:"Keep on dreaming",x:"May your heart never grow tired of dreaming, and may you always have the courage to pursue everything you've ever wished for.",photo:""},
+    {t:"A beautiful soul",x:"I wish you a heart that stays peaceful, a mind that stays hopeful, and a soul that never forgets how beautiful it is.",photo:""},
+    {t:"Gratitude",x:"I hope you always find happiness in the little things, peace in the difficult moments, and reasons to be grateful every single day.",photo:""},
+    {t:"Kind people",x:"I hope you meet kind people, experience beautiful things, and find happiness even in the smallest moments of life.",photo:""},
+    {t:"Brighter days",x:"May every difficult chapter lead you to something better, and may you always remember that brighter days are waiting for you.",photo:""},
+    {t:"Grow & be proud",x:"I wish you endless opportunities to grow, countless reasons to be proud of yourself, and the courage to chase everything you desire.",photo:""},
+    {t:"A new chapter",x:"May this new chapter bring you closer to everything you've been praying for, and may I be there to witness every beautiful part of it.",photo:""},
+    {t:"More birthdays together",x:"And lastly, I hope I get to witness more of your birthdays, celebrate your little victories, and stand beside you through every chapter of your life.",photo:""}
   ],
   letter:"I hope you felt even a little of how much you mean to me.\nThank you for being you.\nI love you today, and more tomorrow.",
   ask:"SEND MY LOVE ♥", answer:"I love you. Always. 💗"
@@ -128,7 +129,7 @@ function starPos(){
    case 3:x=cx+ax*.8*Math.cos(u*1.3);y=cy+ay*1.4*Math.sin(u*1.3);break;
    default:x=cx+ax*Math.sin(u*1.4);y=cy+ay*1.3*Math.sin(u*2.8)}
   const b=Math.min(1,starT*.9);x=W+40+(x-W-40)*(1-Math.pow(1-b,3));return{x,y}}
-function drawStar(x,y,s,a){ctx.globalAlpha=a*.25;ctx.fillStyle="#ffe66d";ctx.fillRect(x-s*7,y-s*7,s*14,s*14);ctx.globalAlpha=a;spr(STAR,x-4.5*s,y-4.5*s,{Y:"#ffe66d"},s);ctx.globalAlpha=1}
+function drawStar(x,y,s,a){ctx.globalAlpha=a*.28;spr(STAR,x-4.5*s*1.35,y-4.5*s*1.35,{Y:"#ffe66d"},s*1.35);ctx.globalAlpha=a;spr(STAR,x-4.5*s,y-4.5*s,{Y:"#ffe66d"},s);ctx.globalAlpha=1}
 function line(a,b,w){ctx.strokeStyle="#ff9ccb";ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
 
 let last=0;
@@ -150,7 +151,7 @@ function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/10
   // astronauts
   const fr=walking?Math.floor(t*5)%2:0,hop=walking?Math.abs(Math.sin(t*5))*P*.6:Math.sin(t*2)*P*.3,ax=W/2,y=gy-14*P-hop;
   astro(ax-12*P-P*2,y,C.me,fr);astro(ax+P*2,y,C.her,fr);
-  if(st==="dialog"||st==="end"){ctx.fillStyle="#ff6fa5";const hx=ax-P*1,hy=y-P*4+Math.sin(t*3)*P*.5;[[0,1],[1,0],[2,0],[3,1],[4,0],[5,0],[6,1]].forEach(([i,j])=>0);spr([".YY.YY.","YYYYYYY","YYYYYYY",".YYYYY.","..YYY..","...Y..."],hx-2*P,hy-5*P,{Y:"#ff6fa5"},P*.8)}
+  if(st==="dialog"||st==="end"){const hx=ax-P*1,hy=y-P*4+Math.sin(t*3)*P*.5;spr([".YY.YY.","YYYYYYY","YYYYYYY",".YYYYY.","..YYY..","...Y..."],hx-2*P,hy-5*P,{Y:"#ff6fa5"},P*.8)}
   // star
   if(st==="play"){starT+=dt;const p=starPos();drawStar(p.x,p.y,P*.9*(lvl===N-1?.8:1),lvl%7===6?.5+.5*Math.abs(Math.sin(t*6)):1)}
   if(st==="fly"){fly.tt+=dt/.8;const e=Math.min(1,fly.tt),k=e*e*(3-2*e),d=pts[lit];drawStar(fly.sx+(d.x-fly.sx)*k,fly.sy+(d.y-fly.sy)*k-Math.sin(k*Math.PI)*H*.06,P*(.9-.35*k),1);
@@ -159,7 +160,7 @@ function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/10
   parts=parts.filter(q=>(q.l-=dt)>0);parts.forEach(q=>{q.vy+=140*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;ctx.globalAlpha=Math.min(1,q.l*1.5);ctx.fillStyle=q.c;ctx.fillRect(Math.round(q.x),Math.round(q.y),P,P)});ctx.globalAlpha=1}
 requestAnimationFrame(loop);
 
-function burst(x,y,n){const cs=["#ffe66d","#ff6fa5","#7fe7ff","#f4f1ff"];for(let i=0;i<n;i++){const a=Math.random()*6.28,v=60+Math.random()*130;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:.9+Math.random()*.6,c:cs[i%4]})}}
+function burst(x,y,n){const cs=["#ffe66d","#ff6fa5","#7fe7ff","#f4f1ff"];for(let i=0;i<n;i++){const a=Math.random()*6.28,v=60+Math.random()*130;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:.9+Math.random()*.6,c:cs[i%4]})}}
 
 /* sound */
 let AC,mute=false,bgm;
@@ -172,15 +173,15 @@ function catchStar(){if(st!=="play")return;const p=starPos();fly={sx:p.x,sy:p.y,
 cv.addEventListener("pointerdown",e=>{if(st!=="play")return;const p=starPos();if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<Math.max(48,P*10))catchStar()});
 addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="Enter"){if(st==="play"){e.preventDefault();catchStar()}}});
 function spawn(){starT=0;st="play";$("hint").style.display="block"}
-function typeText(el,s){clearInterval(tm);let n=0;el.textContent="";tm=setInterval(()=>{el.textContent=s.slice(0,++n);if(n%3===0)beep(700,.03,0,"square");if(n>=s.length)clearInterval(tm)},28)}
-function openDlg(){st="dialog";const r=R[lvl];$("dh").textContent="★ REASON #"+(lvl+1)+": "+r.t.toUpperCase();$("dimg").innerHTML="";
+function typeText(el,s){clearInterval(tm);let n=0;el.textContent="";tm=setInterval(()=>{el.textContent=s.slice(0,++n);if(n%3===0)beep(700,.03,0,"square");if(n>=s.length)clearInterval(tm)},24)}
+function openDlg(){st="dialog";const r=R[lvl];$("dh").textContent="★ WISH #"+(lvl+1)+": "+r.t.toUpperCase();$("dimg").innerHTML="";
   if(r.photo){const im=new Image();im.src=r.photo;im.alt=r.t;$("dimg").append(im)}
   $("next").textContent=lvl===N-1?"FINISH ▶":"NEXT ▶";$("dlg").style.display="block";typeText($("dt"),r.x)}
 $("dt").onclick=()=>{clearInterval(tm);$("dt").textContent=R[lvl].x};
 $("next").onclick=()=>{clearInterval(tm);$("dlg").style.display="none";lvl++;if(lvl>=N)finish();else spawn()};
 function finish(){st="end";done=true;[523,659,784,1047,784,1047].forEach((f,i)=>beep(f,.18,i*.14));for(let i=0;i<4;i++)setTimeout(()=>burst(W*(.2+Math.random()*.6),H*.15+Math.random()*H*.15,18),i*300);setTimeout(()=>showEnd(false),1400)}
 function showEnd(list){$("hint").style.display="none";$("dlg").style.display="none";clearInterval(tm);
-  if(list){st="end";done=true;lit=N;$("stars").textContent="★ "+N+"/"+N;const o=$("rlist");o.innerHTML="";R.forEach(r=>{const li=document.createElement("li");const b=document.createElement("b");b.textContent=r.t+": ";li.append(b,r.x);o.append(li)});o.style.display="block";$("eh").textContent="10 REASONS WHY I LOVE YOU"}
+  if(list){st="end";done=true;lit=N;$("stars").textContent="★ "+N+"/"+N;const o=$("rlist");o.innerHTML="";R.forEach(r=>{const li=document.createElement("li");const b=document.createElement("b");b.textContent=r.t+": ";li.append(b,r.x);o.append(li)});o.style.display="block";$("eh").textContent="10 WISHES FOR YOU"}
   $("end").classList.add("on")}
 $("start").onclick=()=>{$("title").classList.add("gone");$("hud").classList.add("on");jingle(440);
   if(C.music){bgm=new Audio(C.music);bgm.loop=true;bgm.volume=.5;bgm.play().catch(()=>{})}
